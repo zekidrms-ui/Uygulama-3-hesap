@@ -23,7 +23,10 @@ jobs:
           yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK --licenses || true
           $SDK/tools/bin/sdkmanager --sdk_root=$SDK "build-tools;34.0.0" "platform-tools"
       - name: APK derle
-        run: buildozer -v android debug
+        run: buildozer -v android debug > build.log 2>&1
+      - name: Hata ozeti
+        if: failure()
+        run: tail -n 40 build.log
       - uses: actions/upload-artifact@v4
         with:
           name: zd-hesap-apk
