@@ -27,10 +27,16 @@ jobs:
       - name: Hata ozeti
         if: failure()
         run: |
-          echo "===== HATA ONCESI ====="
-          grep -B 45 -m 1 "# ENVIRONMENT" build.log | cut -c1-200
-          echo "===== HATA SATIRLARI ====="
-          grep -n "Traceback\|ModuleNotFoundError\|fatal error\|ERROR\|Exception" build.log | cut -c1-200 | tail -n 20
+          echo "===== GRADLE HATASI ====="
+          grep -n -A 18 "What went wrong" build.log | cut -c1-180 | head -n 60
+          echo "===== FAILURE ====="
+          grep -n -B 2 -A 8 "FAILURE:" build.log | cut -c1-180 | head -n 40
+      - name: Log dosyasi
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
       - uses: actions/upload-artifact@v4
         with:
           name: zd-hesap-apk
