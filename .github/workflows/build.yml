@@ -1,4 +1,4 @@
-name: Build APK
+ name: Build APK
 on:
   push:
   workflow_dispatch:
@@ -16,6 +16,12 @@ jobs:
           sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
           pip install --upgrade pip
           pip install buildozer "cython<3"
+      - name: SDK hazirla (ilk deneme hata verebilir)
+        run: |
+          buildozer -v android debug || true
+          SDK=/home/runner/.buildozer/android/platform/android-sdk
+          yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK --licenses || true
+          $SDK/tools/bin/sdkmanager --sdk_root=$SDK "build-tools;34.0.0" "platform-tools"
       - name: APK derle
         run: buildozer -v android debug
       - uses: actions/upload-artifact@v4
